@@ -20,11 +20,11 @@ namespace yjy2372032
             sPtr = copy.sPtr ? new student{*copy.sPtr}: nullptr;
         }
         //이동생성자
-        studentPtr(studentPtr&& move) noexcept //noexcept: 예외처리 지시자
+        studentPtr(studentPtr&& move) noexcept //noexcept: 함수 외부로 예외를 던지지 않음을 명시
         {
             std::cout << "move constructor\n";
-            sPtr = move.sPtr; //sPtr이 가리키는 값을 move.sPtr로 변경
-            move.sPtr = nullptr; //move.sPtr은 값이 없음
+            sPtr = move.sPtr; //포인터에 저장된 주소값을 전달
+            move.sPtr = nullptr; //기존 포인터가 아무것도 가리키지 않도록 설정
         }
         //복사할당연산자
         studentPtr& operator=(const studentPtr& copy)
@@ -37,7 +37,7 @@ namespace yjy2372032
             }
             return *this;
         }
-        //이동생성자
+        //이동할당연산자
         studentPtr& operator=(studentPtr&& move) noexcept
         {
             std::cout << "move operator=\n";

@@ -9,7 +9,7 @@ int main()
     studentPtr sp1{student{"kim", 1234567, 100}}; sp1.print();
    
     //클래스1Ptr형 객체1 값으로 클래스1Ptr형 객체2 생성, 출력 
-    studentPtr sp2{sp1};
+    studentPtr sp2{sp1}; sp2.print();
    
     //클래스1Ptr형 객체2를 이동시켜 클래스1Ptr형 객체3 생성, 객체2와 객체3 출력
     studentPtr sp3{std::move(sp2)}; sp2.print(); sp3.print();
@@ -37,9 +37,8 @@ int main()
     up1 = std::move(up2); up1->print();
 
     //클래스1Ptr형을 가리키는 shared_ptr 객체1을 선언하면서, 원하는 값으로 초기화
-    auto shp1{std::make_shared<studentPtr>(student{"kim",2345678,90})};
-    
     //shared_ptr 객체1에서 use_count 멤버함수 호출한 값을 출력
+    auto shp1{std::make_shared<studentPtr>(student{"kim",2345678,90})};
     std::cout << shp1.use_count() << std::endl;
     
     //클래스1Ptr형을 가리키는 shared_ptr 객체2를 선언하면서 shared_ptr 객체1로 초기화
@@ -49,6 +48,7 @@ int main()
    
     //클래스1Ptr형을 가리키는 weak_ptr 객체1을 선언하면서 shared_ptr 객체1로 초기화
     std::weak_ptr<studentPtr> wp1{ shp1 };
+    std::cout << shp1.use_count() << " " << shp2.use_count() << std::endl;
 
     //shared_ptr 객체1에서 reset 멤버함수를 호출한 후
     shp1.reset(); //이제 shared ptr이 가리키던 메모리 가리키지 않고 null
